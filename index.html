@@ -1,0 +1,240 @@
+<html>
+<head>
+    <title>Arrays for JS</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+            font-family: Arial, sans-serif;
+        }
+        #colorDisplay {
+            width: 100%;
+            height: 100px;
+            margin: 20px auto;
+            font-size: 59px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 300px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .math-box {
+            background-color: #f0f0f0;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        .array-display {
+            font-family: monospace;
+            background: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Your existing color array code remains unchanged -->
+    <h1 id="pap"></h1>
+    <button onclick="random()">Pick Random Color</button>
+    <div id="colorDisplay"></div><br>
+    <button onclick="subadd()" id="poppy">Remove Last Color</button>
+    <button onclick="addsub()" id="pushy">Add Random Color</button>
+    <div id="status" style="margin-top: 20px;"></div>
+    <script>
+        var colors = ["red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan", "magenta", "lime"];
+        var randomColors = ["red", "blue", "green", "yellow", "purple", "orange", "pink", 
+                          "cyan", "magenta", "lime", "teal", "maroon", "navy", "olive"];
+        function displayColors() {
+            document.getElementById("pap").innerHTML = colors
+                .map(function(color) {
+                    return '<span style="color: ' + color + '">' + color + '</span>';
+                })
+                .join(", ");
+        }
+        displayColors();
+        function random() {
+            if (colors.length > 0) {
+                var randomColor = colors[Math.floor(Math.random() * colors.length)];
+                var display = document.getElementById("colorDisplay");
+                display.style.backgroundColor = randomColor;
+                display.textContent = randomColor;
+            } else {
+                document.getElementById("colorDisplay").textContent = "No colors available!";
+                document.getElementById("colorDisplay").style.backgroundColor = "white";
+            }
+        }
+        function subadd() {
+            if (colors.length > 0) {
+                var removed = colors.pop();
+                displayColors();
+                document.getElementById("status").innerHTML = 
+                    "Removed: <span style='color:" + removed + "'>" + removed + "</span> | " + 
+                    "Total colors: " + colors.length;
+            } else {
+                document.getElementById("status").innerHTML = "Array is empty!";
+            }
+            random();
+        }
+        function addsub() {
+            var newColor = randomColors[Math.floor(Math.random() * randomColors.length)];
+            colors.push(newColor);
+            displayColors();
+            document.getElementById("status").innerHTML = 
+                "Added: <span style='color:" + newColor + "'>" + newColor + "</span> | " + 
+                "Total colors: " + colors.length;
+            random();
+        }
+    </script>
+    <div>
+        <p id="share"></p>
+    </div>
+    <script>
+        combine=colors.concat(randomColors);
+        document.getElementById("share").innerHTML=combine.join(" * ");
+    </script>
+    <p id="partner"></p>
+    <script>
+        var topic=["I", "like", "coding", "a", "lot!"];
+        document.getElementById("partner").innerHTML=topic.join("  , ");
+    </script>
+    <input type="text" id="numberInput" placeholder="Enter numbers like: 12345">
+    <br>
+    <button onclick="convertNumbers()">Convert</button>
+    <div id="result">Enter some numbers and click convert!</div>
+    <script>
+        var numberWords = {
+            '0': 'zero',
+            '1': 'one', 
+            '2': 'two',
+            '3': 'three',
+            '4': 'four',
+            '5': 'five',
+            '6': 'six',
+            '7': 'seven',
+            '8': 'eight',
+            '9': 'nine'
+        };
+        function convertNumbers() {
+            var input = document.getElementById('numberInput').value;
+            var result = document.getElementById('result');
+            if (input === '') {
+                result.innerHTML = 'Please enter some numbers!';
+                return;
+            }
+            var output = '';
+            var hasNumbers = false;
+            for (var i = 0; i < input.length; i++) {
+                var char = input[i];
+                if (numberWords[char]) {
+                    output += numberWords[char] + ' ';
+                    hasNumbers = true;
+                }
+            }
+            if (hasNumbers) {
+                result.innerHTML = output;
+            } else {
+                result.innerHTML = 'No numbers found!';
+            }
+        }
+        document.getElementById('numberInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                convertNumbers();
+            }
+        });
+        document.getElementById('numberInput').addEventListener('input', function() {
+            convertNumbers();
+        });
+    </script>
+    <div class="math-box">
+        <h2>Array Math Operations</h2>
+        <div class="array-display" id="mathArray1">First Numbers: [5, 10, 15]</div>
+        <div class="array-display" id="mathArray2">Second Numbers: [20, 25, 30]</div>
+        <button onclick="showSum()">Show Sums</button>
+        <button onclick="showAverage()">Show Averages</button>
+        <button onclick="showCombined()">Combine Arrays</button>
+        <div id="mathOutput" style="margin-top: 15px; font-weight: bold; color: #2e7d32;">
+            Click a button to see array math in action!
+        </div>
+    </div>
+    <script>
+        var mathArray1 = [5, 10, 15];
+        var mathArray2 = [20, 25, 30];
+        function sumArray(arr) {
+            return arr.reduce(function(total, num) { return total + num; }, 0);
+        }
+        function arrayAverage(arr) {
+            return sumArray(arr) / arr.length;
+        }
+        function combinedAverage(arr1, arr2) {
+            var combined = arr1.concat(arr2);
+            return arrayAverage(combined);
+        }
+        function showSum() {
+            var sum1 = sumArray(mathArray1);
+            var sum2 = sumArray(mathArray2);
+            document.getElementById("mathOutput").innerHTML = 
+                `Sum of first array: <b>${sum1}</b><br>
+                 Sum of second array: <b>${sum2}</b>`;
+        }
+        function showAverage() {
+            var avg1 = arrayAverage(mathArray1);
+            var avg2 = arrayAverage(mathArray2);
+            document.getElementById("mathOutput").innerHTML = 
+                `Average of first array: <b>${avg1.toFixed(2)}</b><br>
+                 Average of second array: <b>${avg2.toFixed(2)}</b>`;
+        }
+        function showCombined() {
+            var combined = mathArray1.concat(mathArray2);
+            var combinedAvg = combinedAverage(mathArray1, mathArray2);
+            document.getElementById("mathOutput").innerHTML = 
+                `Combined array: <b>[${combined.join(", ")}]</b><br>
+                 Combined average: <b>${combinedAvg.toFixed(2)}</b>`;
+        }
+    </script>
+    <div style="margin-top: 30px;">
+        Now I will show you the difference between an object and array.
+        <p id="para"></p>
+        <p id="paras"></p>
+        <script>
+            var object = {
+                First_name: "Carol",
+                Last_name: "Fernandas",
+                Hobbies: "Coding",
+                Species: "Human"
+            };
+            document.getElementById("para").innerHTML = 
+                "I am " + object.First_name + " " + object.Last_name + 
+                ". My favourite hobby is " + object.Hobbies + 
+                ". My species is " + object.Species;
+            var array = ["Carol", "Fernandas", "Coding", "Human"];
+            document.getElementById("paras").innerHTML = 
+                "I am " + array[0] + " " + array[1] + 
+                ". My favourite hobby is " + array[2] + 
+                ". My species is " + array[3];
+        </script>
+    </div>
+    Thank you for viewing my amazing project.
+    <h1>E M M A!!!</h1>
+</body>
+</html>
